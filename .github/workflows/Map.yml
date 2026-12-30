@@ -1,0 +1,15 @@
+name: maps
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for r in africa/egypt asia/gcc-states europe/turkey; do
+            curl -fLO https://download.geofabrik.de/$r-latest.osm.pbf
+          done
+          gh release create maps *.osm.pbf --repo "$GITHUB_REPOSITORY"
