@@ -1,0 +1,18 @@
+
+name: dem
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for t in N31_00_E029 N30_00_E029 N40_00_E028 N41_00_E028 N40_00_E039 N40_00_E040 N40_00_E041 N41_00_E041 N21_00_E039 N24_00_E039; do
+            n=Copernicus_DSM_COG_10_${t}_00_DEM
+            curl -fLO https://copernicus-dem-30m.s3.amazonaws.com/$n/$n.tif
+          done
+          gh release create dem *.tif --repo "$GITHUB_REPOSITORY"
+ 
