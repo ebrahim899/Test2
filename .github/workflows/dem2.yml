@@ -1,0 +1,18 @@
+
+name: dem2
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for t in N22_00_E039 N23_00_E039 N24_00_E054 N25_00_E055 N25_00_E056 N27_00_E034 N28_00_E033 N28_00_E034 N29_00_E031 N29_00_E032 N30_00_E028 N30_00_E030 N30_00_E031 N30_00_E032 N31_00_E027 N31_00_E028 N31_00_E030 N40_00_E029 N40_00_E030 N41_00_E029 N41_00_E039 N41_00_E040; do
+            n=Copernicus_DSM_COG_10_${t}_00_DEM
+            curl -fLO https://copernicus-dem-30m.s3.amazonaws.com/$n/$n.tif || echo "no tile $t"
+          done
+          gh release create dem2 *.tif --repo "$GITHUB_REPOSITORY"
+ 
